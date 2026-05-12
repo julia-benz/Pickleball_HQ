@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏓 Mom's Pickleball HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lime: #C8F135;
+  --lime-dark: #a8cc1a;
+  --navy: #1a3a6b;
+  --navy-mid: #1e4480;
+  --navy-light: #254f96;
+  --coral: #FF6B5B;
+  --gold: #F5C842;
+  --teal: #2EC4B6;
+  --white: #F8F5EE;
+  --muted: #93b8e8;
+  --purple: #a78bfa;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(200,241,53,0.06) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(46,196,182,0.06) 0%, transparent 40%);
+}
+
+/* HEADER */
+.header { text-align:center; padding:3rem 2rem 1rem; }
+.header-badge {
+  display:inline-block; background:var(--lime); color:var(--navy);
+  font-size:0.7rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
+  padding:0.35rem 1rem; border-radius:50px; margin-bottom:1rem;
+}
+.header h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,6vw,4rem); font-weight:900; line-height:1; color:var(--white);
+}
+.header h1 span { color:var(--lime); }
+.header p { color:var(--muted); font-size:1rem; margin-top:0.6rem; font-weight:300; }
+
+/* QUOTE */
+.quote-wrap { max-width:960px; margin:1.2rem auto; padding:0 1.5rem; }
+.quote-card {
+  padding:1.3rem 2rem;
+  background:linear-gradient(135deg,var(--coral),#ff9a3c);
+  border-radius:16px; position:relative; overflow:hidden;
+  cursor:pointer; transition:transform 0.2s;
+}
+.quote-card:hover { transform:scale(1.005); }
+.quote-card::before {
+  content:'"'; position:absolute; top:-10px; left:12px;
+  font-family:'Playfair Display',serif; font-size:8rem;
+  color:rgba(255,255,255,0.15); line-height:1;
+}
+.quote-text { font-family:'Playfair Display',serif; font-size:1.05rem; font-style:italic; color:#fff; position:relative; z-index:1; }
+.quote-sub { font-size:0.73rem; color:rgba(255,255,255,0.7); margin-top:0.3rem; text-align:right; }
+.quote-hint { font-size:0.62rem; color:rgba(255,255,255,0.45); text-align:center; margin-top:0.25rem; }
+
+/* MAIN */
+.main { max-width:960px; margin:0 auto; padding:0 1.5rem 4rem; display:grid; gap:1.4rem; }
+
+/* STICKY PINBOARD */
+.pinboard {
+  background:var(--navy-mid); border-radius:20px; padding:1.6rem 1.8rem;
+  border:2px solid rgba(200,241,53,0.25);
+
+}
+.pinboard-title {
+  font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--lime);
+  margin-bottom:1rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.4rem;
+}
+.pinboard-title span { font-size:0.7rem; color:var(--muted); font-weight:400; font-family:'DM Sans',sans-serif; }
+.pin-add-row { display:flex; gap:0.6rem; margin-bottom:0.8rem; flex-wrap:wrap; }
+.pin-add-row input[type="text"] { flex:1; min-width:160px; }
+.pin-add-row input[type="date"] { width:150px; }
+.pin-add-row select { width:135px; }
+.pin-list { display:grid; gap:0.5rem; max-height:260px; overflow-y:auto; }
+.pin-item {
+  display:flex; align-items:center; gap:0.7rem;
+  background:var(--navy-light); border-radius:10px; padding:0.6rem 0.9rem;
+  border:1px solid rgba(255,255,255,0.06); transition:opacity 0.2s;
+}
+.pin-item.done-pin { opacity:0.38; }
+.pin-item.done-pin .pin-text { text-decoration:line-through; }
+.pin-check {
+  width:20px; height:20px; border-radius:50%; border:2px solid var(--muted);
+  cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:all 0.2s;
+}
+.pin-check:hover { border-color:var(--lime); }
+.pin-item.done-pin .pin-check { background:var(--lime); border-color:var(--lime); }
+.pin-check svg { display:none; }
+.pin-item.done-pin .pin-check svg { display:block; }
+.pin-text { flex:1; font-size:0.88rem; font-weight:500; }
+.pin-type-tag { font-size:0.63rem; font-weight:700; padding:2px 8px; border-radius:50px; flex-shrink:0; }
+.pin-countdown {
+  font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:50px;
+  background:rgba(245,200,66,0.15); color:var(--gold); flex-shrink:0; white-space:nowrap;
+}
+.pin-countdown.urgent { background:rgba(255,107,91,0.2); color:var(--coral); animation:pulse-u 1.5s infinite; }
+.pin-countdown.today { background:rgba(200,241,53,0.2); color:var(--lime); }
+@keyframes pulse-u { 0%,100%{opacity:1} 50%{opacity:0.55} }
+.pin-del { background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; padding:2px 6px; border-radius:4px; transition:color 0.2s; }
+.pin-del:hover { color:var(--coral); }
+.pin-empty { color:var(--muted); font-size:0.82rem; text-align:center; padding:0.8rem; }
+
+/* CARDS */
+.card { background:var(--navy-mid); border-radius:20px; padding:1.8rem; border:1px solid rgba(255,255,255,0.05); }
+.card-title { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--lime); margin-bottom:1.2rem; display:flex; align-items:center; gap:0.5rem; }
+
+/* ACTIVITY TRACKER PILLS */
+.act-tracker { display:flex; gap:0.55rem; flex-wrap:wrap; }
+.act-pill {
+  display:flex; align-items:center; gap:0.35rem;
+  background:var(--navy-light); border-radius:50px; padding:0.3rem 0.75rem;
+  font-size:0.72rem; font-weight:600; border:1px solid rgba(255,255,255,0.08); transition:all 0.2s;
+}
+.act-pill .act-count {
+  background:rgba(255,255,255,0.1); border-radius:50px;
+  padding:1px 7px; font-size:0.68rem; font-weight:700; min-width:20px; text-align:center;
+}
+.act-pill.has-data { border-color:rgba(200,241,53,0.35); }
+.act-pill.has-data .act-count { background:var(--lime); color:var(--navy); }
+
+/* STATS */
+.stats-row { display:grid; grid-template-columns:repeat(5,1fr); gap:0.8rem; margin-bottom:1.4rem; }
+.stat-box { background:var(--navy-light); border-radius:14px; padding:1rem; text-align:center; border:1px solid rgba(255,255,255,0.04); }
+.stat-num { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:var(--lime); line-height:1; }
+.stat-label { font-size:0.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.09em; margin-top:0.2rem; }
+
+/* WEEK NAV */
+.week-nav { display:flex; align-items:center; justify-content:center; gap:1rem; margin-bottom:1.4rem; }
+.week-nav button {
+  background:var(--navy-light); border:1px solid rgba(255,255,255,0.1); color:var(--white);
+  width:36px; height:36px; border-radius:50%; font-size:1.1rem; cursor:pointer; transition:background 0.2s;
+}
+.week-nav button:hover { background:var(--lime); color:var(--navy); }
+.week-label { font-size:0.85rem; font-weight:600; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase; min-width:180px; text-align:center; }
+
+/* DAY BLOCKS */
+.day-grid { display:grid; gap:0.75rem; }
+.day-block {
+  background:var(--navy-light); border-radius:14px; padding:0.9rem 1.1rem;
+  border:1px solid rgba(255,255,255,0.04); transition:border-color 0.2s;
+}
+.day-block:focus-within { border-color:rgba(200,241,53,0.3); }
+.day-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem; }
+.day-label { font-weight:700; font-size:0.88rem; color:var(--white); }
+.day-label .date-small { display:inline; font-size:0.72rem; color:var(--muted); font-weight:400; margin-left:6px; }
+.day-right { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+.add-session-btn {
+  background:none; border:1px dashed rgba(255,255,255,0.25); color:var(--muted);
+  border-radius:6px; padding:3px 10px; font-size:0.72rem; cursor:pointer; transition:all 0.2s;
+}
+.add-session-btn:hover { border-color:var(--lime); color:var(--lime); }
+.remove-session-btn {
+  background:rgba(255,107,91,0.1); border:none; color:var(--coral); cursor:pointer;
+  font-size:0.75rem; padding:3px 8px; border-radius:6px; transition:all 0.2s; flex-shrink:0;
+}
+.remove-session-btn:hover { background:rgba(255,107,91,0.25); }
+.sessions-wrap { display:grid; gap:0.55rem; }
+.session-row {
+  display:grid; grid-template-columns:1fr 70px 1fr 1.8fr; gap:0.6rem; align-items:start;
+  background:rgba(0,0,0,0.15); border-radius:10px; padding:0.65rem 0.75rem;
+  border:1px solid rgba(255,255,255,0.05); position:relative;
+}
+.session-badge {
+  position:absolute; top:-1px; left:10px;
+  font-size:0.58rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--lime); opacity:0.7; background:var(--navy-light); padding:0 4px;
+}
+
+label.field-label {
+  display:block; font-size:0.62rem; color:var(--muted); font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:3px;
+}
+select, input[type="number"], textarea, input[type="text"], input[type="date"] {
+  width:100%; background:var(--navy); border:1px solid rgba(255,255,255,0.1);
+  color:var(--white); border-radius:8px; padding:0.38rem 0.55rem;
+  font-family:'DM Sans',sans-serif; font-size:0.8rem; outline:none; transition:border-color 0.2s;
+}
+select:focus, input:focus, textarea:focus { border-color:var(--lime); }
+textarea { resize:none; }
+
+.emoji-row { display:flex; gap:4px; }
+.emoji-btn {
+  background:var(--navy); border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px; padding:3px 6px; font-size:0.92rem; cursor:pointer; transition:all 0.15s;
+}
+.emoji-btn:hover, .emoji-btn.active { background:var(--lime); border-color:var(--lime); transform:scale(1.15); }
+
+/* INSIGHTS */
+.insights-box {
+  background:var(--navy-light); border-radius:14px; padding:1.4rem;
+  border-left:4px solid var(--teal); min-height:80px; font-size:0.9rem; line-height:1.75; color:var(--white);
+}
+.insights-box.loading { display:flex; align-items:center; gap:0.8rem; color:var(--muted); font-style:italic; }
+.dot-pulse { display:inline-flex; gap:4px; }
+.dot-pulse span { width:6px; height:6px; background:var(--teal); border-radius:50%; animation:pulse 1.2s infinite; }
+.dot-pulse span:nth-child(2) { animation-delay:0.2s; }
+.dot-pulse span:nth-child(3) { animation-delay:0.4s; }
+@keyframes pulse { 0%,80%,100%{opacity:0.2;transform:scale(0.8)} 40%{opacity:1;transform:scale(1)} }
+.generate-btn {
+  display:inline-flex; align-items:center; gap:0.5rem; margin-top:1rem;
+  background:var(--teal); color:var(--navy); border:none; border-radius:50px;
+  padding:0.65rem 1.5rem; font-family:'DM Sans',sans-serif; font-weight:700;
+  font-size:0.88rem; cursor:pointer; letter-spacing:0.03em; transition:all 0.2s;
+}
+.generate-btn:hover { background:#25a89f; transform:translateY(-1px); }
+.generate-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+/* TODOS */
+.todo-input-row { display:flex; gap:0.6rem; margin-bottom:0.8rem; flex-wrap:wrap; }
+.todo-input-row input { flex:1; min-width:160px; }
+.add-btn { background:var(--lime); color:var(--navy); border:none; border-radius:8px; padding:0.4rem 1rem; font-weight:700; font-size:0.85rem; cursor:pointer; white-space:nowrap; transition:background 0.2s; }
+.add-btn:hover { background:var(--lime-dark); }
+.todo-cats { display:flex; gap:0.4rem; margin-bottom:0.8rem; flex-wrap:wrap; }
+.cat-tag { padding:0.25rem 0.8rem; border-radius:50px; font-size:0.72rem; font-weight:600; cursor:pointer; border:1px solid transparent; transition:all 0.15s; }
+.cat-tag.active { border-color:currentColor; }
+.todo-list { display:grid; gap:0.5rem; }
+.todo-item { display:flex; align-items:center; gap:0.8rem; background:var(--navy-light); border-radius:10px; padding:0.7rem 1rem; border:1px solid rgba(255,255,255,0.04); transition:opacity 0.2s; }
+.todo-item.done { opacity:0.45; }
+.todo-item.done .todo-text { text-decoration:line-through; }
+.todo-check { width:20px; height:20px; border-radius:50%; border:2px solid var(--muted); cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+.todo-check:hover { border-color:var(--lime); }
+.todo-item.done .todo-check { background:var(--lime); border-color:var(--lime); }
+.todo-check svg { display:none; }
+.todo-item.done .todo-check svg { display:block; }
+.todo-text { flex:1; font-size:0.88rem; }
+.todo-date { font-size:0.7rem; color:var(--muted); background:rgba(255,255,255,0.04); padding:2px 8px; border-radius:50px; }
+.todo-del { background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; padding:2px 6px; border-radius:4px; transition:color 0.2s; }
+.todo-del:hover { color:var(--coral); }
+
+/* FOOTER */
+.footer { text-align:center; padding:2rem; color:var(--muted); font-size:0.85rem; font-style:italic; opacity:0.75; letter-spacing:0.03em; }
+
+@media(max-width:700px){
+  .stats-row { grid-template-columns:repeat(3,1fr); }
+  .session-row { grid-template-columns:1fr 1fr; }
+  .pin-add-row input[type="date"], .pin-add-row select { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">🏓 Your Personal Pickleball Coach</div>
+  <h1>Mom's<br><span>Pickleball HQ</span></h1>
+  <p>Track. Rest. Crush it on the court. 💪</p>
+</div>
+
+<div class="quote-wrap">
+  <div class="quote-card" onclick="newQuote()">
+    <div class="quote-text" id="quoteText"></div>
+    <div class="quote-sub" id="quoteAuthor"></div>
+    <div class="quote-hint">tap for a new quote ✨</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- STICKY PINBOARD -->
+  <div class="pinboard">
+    <div class="pinboard-title">
+      📌 Goals &amp; Upcoming Matches
+      <span>stays pinned no matter what week you're viewing</span>
+    </div>
+    <div class="pin-add-row">
+      <input type="text" id="pinInput" placeholder="e.g. Win City Tournament, Reach 4.0 rating...">
+      <input type="date" id="pinDate" title="Target or match date">
+      <select id="pinType">
+        <option value="🏆 Match">🏆 Match</option>
+        <option value="🎯 Goal">🎯 Goal</option>
+        <option value="💪 Milestone">💪 Milestone</option>
+        <option value="📅 Event">📅 Event</option>
+      </select>
+      <button class="add-btn" onclick="addPin()">+ Add</button>
+    </div>
+    <div class="pin-list" id="pinList"></div>
+  </div>
+
+  <!-- STATS + ACTIVITY TRACKER -->
+  <div class="card">
+    <div class="card-title">📊 This Week at a Glance</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num" id="statSessions">0</div><div class="stat-label">Sessions</div></div>
+      <div class="stat-box"><div class="stat-num" id="statMinutes">0</div><div class="stat-label">Total Mins</div></div>
+      <div class="stat-box"><div class="stat-num" id="statAvgEnergy">—</div><div class="stat-label">Avg Energy</div></div>
+      <div class="stat-box"><div class="stat-num" id="statRestDays">0</div><div class="stat-label">Rest Days</div></div>
+      <div class="stat-box"><div class="stat-num" id="statActTypes">0</div><div class="stat-label">Activity Types</div></div>
+    </div>
+    <label class="field-label" style="margin-bottom:0.55rem;">Activity Breakdown</label>
+    <div class="act-tracker" id="actTracker"></div>
+  </div>
+
+  <!-- WEEKLY LOG -->
+  <div class="card">
+    <div class="card-title">📅 Weekly Log</div>
+    <div class="week-nav">
+      <button onclick="changeWeek(-1)">‹</button>
+      <div class="week-label" id="weekLabel"></div>
+      <button onclick="changeWeek(1)">›</button>
+    </div>
+    <div class="day-grid" id="dayGrid"></div>
+  </div>
+
+  <!-- AI INSIGHTS -->
+  <div class="card">
+    <div class="card-title">🧠 AI Coach Insights</div>
+    <div class="insights-box" id="insightsBox">Fill in your week above, then tap "Get Insights" to receive personalized rest, recovery, and nutrition suggestions from your AI coach!</div>
+    <button class="generate-btn" id="insightsBtn" onclick="getInsights()">✨ Get My Insights</button>
+  </div>
+
+  <!-- TODOS -->
+  <div class="card">
+    <div class="card-title">📋 Pickleball To-Dos</div>
+    <div class="todo-cats" id="todoCats"></div>
+    <div class="todo-input-row">
+      <input type="text" id="todoInput" placeholder="e.g. Book court time Saturday..." onkeydown="if(event.key==='Enter')addTodo()">
+      <select id="todoCategory" style="width:130px;flex-shrink:0;">
+        <option value="🎯 Game">🎯 Game</option>
+        <option value="💪 Training">💪 Training</option>
+        <option value="📅 Schedule">📅 Schedule</option>
+        <option value="🛒 Gear">🛒 Gear</option>
+        <option value="👥 Social">👥 Social</option>
+        <option value="📝 Other">📝 Other</option>
+      </select>
+      <button class="add-btn" onclick="addTodo()">+ Add</button>
+    </div>
+    <div class="todo-list" id="todoList"></div>
+  </div>
+
+</div>
+
+<div class="footer">Made with love for Mom by Julia 💛</div>
+
+<script>
+// ——— QUOTES ———
+const QUOTES=[
+  {text:"Champions aren't made in the gyms. Champions are made from something they have deep inside them.",author:"Muhammad Ali"},
+  {text:"You miss 100% of the shots you don't take.",author:"Wayne Gretzky"},
+  {text:"The body achieves what the mind believes.",author:"Napoleon Hill"},
+  {text:"Do something today that your future self will thank you for.",author:"Sean Patrick Flanery"},
+  {text:"It's not about perfect. It's about effort.",author:"Jillian Michaels"},
+  {text:"Train hard, recover harder. Rest is where champions are made.",author:"Court Wisdom"},
+  {text:"You don't have to be great to start, but you have to start to be great.",author:"Zig Ziglar"},
+  {text:"Pickleball: where age is just a number and fun never gets old.",author:"Court Wisdom"},
+  {text:"On the court or off it, show up with your whole heart.",author:"Unknown"},
+  {text:"Push yourself, because no one else is going to do it for you.",author:"Unknown"},
+  {text:"The difference between try and triumph is just a little umph!",author:"Marvin Phillips"},
+  {text:"Success is the sum of small efforts, repeated day in and day out.",author:"Robert Collier"},
+  {text:"Your body can stand almost anything. It's your mind you have to convince.",author:"Unknown"},
+  {text:"Believe you can and you're halfway there.",author:"Theodore Roosevelt"},
+];
+let qIdx=Math.floor(Math.random()*QUOTES.length);
+function newQuote(){
+  qIdx=(qIdx+1)%QUOTES.length;
+  document.getElementById('quoteText').textContent=QUOTES[qIdx].text;
+  document.getElementById('quoteAuthor').textContent='— '+QUOTES[qIdx].author;
+}
+newQuote();
+
+// ——— ACTIVITY DEFS ———
+const ACT_OPTIONS=[
+  {value:'rest',label:'😴 Rest Day'},
+  {value:'match',label:'🏆 Match Play'},
+  {value:'drill',label:'🎯 Drilling'},
+  {value:'casual',label:'🏓 Casual Game'},
+  {value:'pilates',label:'🧘 Pilates'},
+  {value:'training',label:'🏋️ Training Session'},
+  {value:'fitness',label:'💪 Fitness/Cross'},
+  {value:'stretch',label:'🤸 Stretch/Yoga'},
+  {value:'tournament',label:'🥇 Tournament'},
+];
+const ACT_EMOJI={rest:'😴',match:'🏆',drill:'🎯',casual:'🏓',pilates:'🧘',training:'🏋️',fitness:'💪',stretch:'🤸',tournament:'🥇'};
+
+function actSelectHTML(val,cls){
+  return `<select class="${cls}" onchange="updateStats()">
+    ${ACT_OPTIONS.map(a=>`<option value="${a.value}"${a.value===val?' selected':''}>${a.label}</option>`).join('')}
+  </select>`;
+}
+
+// ——— WEEK ———
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+let weekOffset=0;
+let weekData=JSON.parse(localStorage.getItem('pbWeekData')||'{}');
+
+function getWeekStart(off){
+  const n=new Date(),d=n.getDay(),diff=(d===0?-6:1-d);
+  const m=new Date(n); m.setDate(n.getDate()+diff+(off*7)); m.setHours(0,0,0,0); return m;
+}
+function weekKey(off){ return getWeekStart(off).toISOString().slice(0,10); }
+function weekLabel(off){
+  const s=getWeekStart(off),e=new Date(s); e.setDate(s.getDate()+6);
+  const o={month:'short',day:'numeric'};
+  return s.toLocaleDateString('en-US',o)+' – '+e.toLocaleDateString('en-US',o);
+}
+function changeWeek(dir){ saveWeek(); weekOffset+=dir; renderWeek(); }
+
+function sessionRowHTML(s,idx,showRemove){
+  return `<div class="session-row" data-si="${idx}">
+    <div class="session-badge">Session ${idx+1}</div>
+    <div style="padding-top:10px">
+      <label class="field-label">Activity</label>
+      ${actSelectHTML(s.activity||'rest','act-select')}
+    </div>
+    <div style="padding-top:10px">
+      <label class="field-label">Mins</label>
+      <input type="number" class="min-input" min="0" max="300" placeholder="0" value="${s.minutes||''}" oninput="updateStats()">
+    </div>
+    <div style="padding-top:10px">
+      <label class="field-label">Energy</label>
+      <select class="energy-select" onchange="updateStats()">
+        <option value="">—</option>
+        <option value="5"${s.energy==='5'?' selected':''}>🔥 High (5)</option>
+        <option value="4"${s.energy==='4'?' selected':''}>⚡ Good (4)</option>
+        <option value="3"${s.energy==='3'?' selected':''}>😊 Okay (3)</option>
+        <option value="2"${s.energy==='2'?' selected':''}>😓 Low (2)</option>
+        <option value="1"${s.energy==='1'?' selected':''}>🪫 Drained (1)</option>
+      </select>
+    </div>
+    <div style="padding-top:10px;grid-column:1/-1;display:flex;gap:8px;align-items:flex-end">
+      <div style="flex:1">
+        <label class="field-label">Notes</label>
+        <textarea class="notes-input" rows="2" placeholder="Wins, soreness, what you worked on...">${s.notes||''}</textarea>
+      </div>
+      ${showRemove?`<button class="remove-session-btn" onclick="removeSession(this)">✕ Remove 2nd</button>`:''}
+    </div>
+  </div>`;
+}
+
+function renderWeek(){
+  document.getElementById('weekLabel').textContent=weekLabel(weekOffset);
+  const key=weekKey(weekOffset);
+  const saved=weekData[key]||[];
+  const ws=getWeekStart(weekOffset);
+  const grid=document.getElementById('dayGrid');
+  grid.innerHTML='';
+  const moods=['😄','😊','😐','😴','🤕'];
+
+  DAYS.forEach((day,i)=>{
+    const date=new Date(ws); date.setDate(ws.getDate()+i);
+    const dateStr=date.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const d=saved[i]||{};
+    const sessions=d.sessions||[{activity:'rest',minutes:'',energy:'',notes:''}];
+    const mood=d.mood||'';
+
+    const block=document.createElement('div');
+    block.className='day-block'; block.dataset.di=i;
+    const has2=sessions.length>=2;
+
+    block.innerHTML=`
+      <div class="day-header">
+        <div class="day-label">${day}<span class="date-small">${dateStr}</span></div>
+        <div class="day-right">
+          <div class="emoji-row" data-mood="${mood}">
+            ${moods.map(m=>`<button class="emoji-btn${mood===m?' active':''}" onclick="selectMood(this,'${m}')">${m}</button>`).join('')}
+          </div>
+          ${!has2?`<button class="add-session-btn" onclick="addSession(this)">+ 2nd Activity</button>`:''}
+        </div>
+      </div>
+      <div class="sessions-wrap">
+        ${sessions.map((s,si)=>sessionRowHTML(s,si,si===1)).join('')}
+      </div>
+    `;
+    grid.appendChild(block);
+  });
+  updateStats();
+}
+
+function addSession(btn){
+  const block=btn.closest('.day-block');
+  btn.remove();
+  const wrap=block.querySelector('.sessions-wrap');
+  const div=document.createElement('div');
+  div.innerHTML=sessionRowHTML({activity:'casual',minutes:'',energy:'',notes:''},1,true);
+  wrap.appendChild(div.firstElementChild);
+  updateStats();
+}
+
+function removeSession(btn){
+  const block=btn.closest('.day-block');
+  btn.closest('.session-row').remove();
+  const right=block.querySelector('.day-right');
+  if(!right.querySelector('.add-session-btn')){
+    const b=document.createElement('button');
+    b.className='add-session-btn'; b.textContent='+ 2nd Activity';
+    b.onclick=function(){addSession(this);};
+    right.appendChild(b);
+  }
+  updateStats();
+}
+
+function selectMood(btn,mood){
+  btn.closest('.day-block').querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.closest('[data-mood]').dataset.mood=mood;
+}
+
+function saveWeek(){
+  const key=weekKey(weekOffset);
+  weekData[key]=[];
+  document.querySelectorAll('.day-block').forEach((block,i)=>{
+    const rows=block.querySelectorAll('.session-row');
+    const sessions=[];
+    rows.forEach(row=>{
+      sessions.push({
+        activity:row.querySelector('.act-select').value,
+        minutes:row.querySelector('.min-input').value,
+        energy:row.querySelector('.energy-select').value,
+        notes:row.querySelector('.notes-input').value,
+      });
+    });
+    weekData[key][i]={sessions,mood:block.querySelector('[data-mood]')?.dataset.mood||''};
+  });
+  localStorage.setItem('pbWeekData',JSON.stringify(weekData));
+  updateStats();
+}
+
+function updateStats(){
+  let sessions=0,minutes=0,eSum=0,eCount=0,restDays=0;
+  const actCounts={};
+  document.querySelectorAll('.day-block').forEach(block=>{
+    const rows=block.querySelectorAll('.session-row');
+    let dayActive=false;
+    rows.forEach(row=>{
+      const act=row.querySelector('.act-select')?.value||'rest';
+      const min=parseInt(row.querySelector('.min-input')?.value)||0;
+      const eng=parseFloat(row.querySelector('.energy-select')?.value)||0;
+      actCounts[act]=(actCounts[act]||0)+1;
+      if(act!=='rest'&&min>0){sessions++;dayActive=true;}
+      minutes+=min;
+      if(eng>0){eSum+=eng;eCount++;}
+    });
+    if(!dayActive) restDays++;
+  });
+  document.getElementById('statSessions').textContent=sessions;
+  document.getElementById('statMinutes').textContent=minutes;
+  document.getElementById('statAvgEnergy').textContent=eCount?(eSum/eCount).toFixed(1):'—';
+  document.getElementById('statRestDays').textContent=restDays;
+  const types=Object.keys(actCounts).filter(k=>k!=='rest'&&(actCounts[k]||0)>0).length;
+  document.getElementById('statActTypes').textContent=types;
+
+  document.getElementById('actTracker').innerHTML=ACT_OPTIONS
+    .filter(a=>a.value!=='rest')
+    .map(a=>{
+      const c=actCounts[a.value]||0;
+      const name=a.label.replace(/^\S+\s/,'');
+      return `<div class="act-pill${c>0?' has-data':''}">
+        ${ACT_EMOJI[a.value]} <span>${name}</span>
+        <span class="act-count">${c}</span>
+      </div>`;
+    }).join('');
+}
+
+// ——— AI INSIGHTS ———
+async function getInsights(){
+  saveWeek();
+  const key=weekKey(weekOffset);
+  const days=weekData[key]||[];
+  const box=document.getElementById('insightsBox');
+  const btn=document.getElementById('insightsBtn');
+
+  const summary=DAYS.map((d,i)=>{
+    const x=days[i]||{sessions:[{activity:'rest',minutes:0}]};
+    const st=(x.sessions||[]).map((s,si)=>`[S${si+1}: ${s.activity}, ${s.minutes||0}min, energy:${s.energy||'N/A'}, notes:"${s.notes||''}"]`).join(' + ');
+    return `${d}: ${st}, mood:${x.mood||'N/A'}`;
+  }).join('\n');
+
+  box.className='insights-box loading';
+  box.innerHTML=`<div class="dot-pulse"><span></span><span></span><span></span></div> Your AI coach is reviewing your week...`;
+  btn.disabled=true;
+
+  const prompt=`You are a warm, encouraging pickleball coach and sports nutritionist giving personalized weekly feedback to an active woman who loves pickleball, pilates, and fitness. She may log up to two activities per day (Session 1 and Session 2).
+
+Her week's log:
+${summary}
+
+Provide:
+1. 🏓 **Performance Highlights** — celebrate specific things she did well this week, referencing actual days and activities
+2. 😴 **Rest & Recovery** — specific day recommendations based on her actual energy levels and activity load; call out any days she may have overdone it
+3. 🥗 **Nutrition Tips** — 2-3 practical, specific suggestions for her exact activity mix (e.g. Pilates + pickleball days need different fuel than rest days)
+4. 📈 **Next Week Focus** — one specific, actionable improvement
+5. 💛 **Motivational Closer** — a short warm personalized note
+
+Be warm, specific, practical, and fun. Use emojis. Reference her actual logged data — don't be generic.`;
+
+  try{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})
+    });
+    const data=await r.json();
+    const text=data.content?.map(c=>c.text||'').join('')||'Unable to get insights. Try again!';
+    box.className='insights-box';
+    box.innerHTML=text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  }catch(e){
+    box.className='insights-box';
+    box.innerHTML='⚠️ Couldn\'t connect to your AI coach. Make sure you\'re online and try again!';
+  }
+  btn.disabled=false;
+}
+
+// ——— PINBOARD ———
+let pins=JSON.parse(localStorage.getItem('pbPins')||'[]');
+const PIN_CLR={'🏆 Match':'#FF6B5B','🎯 Goal':'#C8F135','💪 Milestone':'#2EC4B6','📅 Event':'#a78bfa'};
+
+function addPin(){
+  const text=document.getElementById('pinInput').value.trim();
+  const date=document.getElementById('pinDate').value;
+  const type=document.getElementById('pinType').value;
+  if(!text)return;
+  pins.push({id:Date.now(),text,date,type,done:false});
+  document.getElementById('pinInput').value='';
+  document.getElementById('pinDate').value='';
+  savePins(); renderPins();
+}
+function togglePin(id){const p=pins.find(x=>x.id===id);if(p)p.done=!p.done;savePins();renderPins();}
+function deletePin(id){pins=pins.filter(x=>x.id!==id);savePins();renderPins();}
+function savePins(){localStorage.setItem('pbPins',JSON.stringify(pins));}
+
+function countdown(ds){
+  if(!ds)return null;
+  const t=new Date(ds+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);
+  const diff=Math.round((t-n)/86400000);
+  if(diff<0)return{label:`${Math.abs(diff)}d ago`,cls:''};
+  if(diff===0)return{label:'TODAY! 🎉',cls:'today'};
+  if(diff<=3)return{label:`${diff}d to go`,cls:'urgent'};
+  return{label:`${diff} days`,cls:''};
+}
+
+function renderPins(){
+  const list=document.getElementById('pinList');
+  const sorted=[...pins].sort((a,b)=>{
+    if(a.done!==b.done)return a.done?1:-1;
+    if(a.date&&b.date)return new Date(a.date)-new Date(b.date);
+    if(a.date)return -1;if(b.date)return 1;return 0;
+  });
+  if(!sorted.length){list.innerHTML=`<div class="pin-empty">No goals or matches yet — add one above! 🏓</div>`;return;}
+  list.innerHTML=sorted.map(p=>{
+    const cd=countdown(p.date);
+    const clr=PIN_CLR[p.type]||'#fff';
+    return `<div class="pin-item${p.done?' done-pin':''}">
+      <div class="pin-check" onclick="togglePin(${p.id})">
+        <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="#1a3a6b" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="pin-text">${p.text}</div>
+      <div class="pin-type-tag" style="background:${clr}22;color:${clr}">${p.type}</div>
+      ${cd?`<div class="pin-countdown ${cd.cls}">${cd.label}</div>`:''}
+      <button class="pin-del" onclick="deletePin(${p.id})">×</button>
+    </div>`;
+  }).join('');
+}
+
+// ——— TODOS ———
+let todos=JSON.parse(localStorage.getItem('pbTodos')||'[]');
+let activeFilter='all';
+const TCAT_CLR={'🎯 Game':'#FF6B5B','💪 Training':'#C8F135','📅 Schedule':'#2EC4B6','🛒 Gear':'#F5C842','👥 Social':'#a78bfa','📝 Other':'#7a9ab0','all':'#fff'};
+
+function saveTodos(){localStorage.setItem('pbTodos',JSON.stringify(todos));}
+function addTodo(){
+  const input=document.getElementById('todoInput'),cat=document.getElementById('todoCategory').value,text=input.value.trim();
+  if(!text)return;
+  todos.unshift({id:Date.now(),text,cat,done:false,date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});
+  input.value='';saveTodos();renderTodos();
+}
+function toggleTodo(id){const t=todos.find(x=>x.id===id);if(t)t.done=!t.done;saveTodos();renderTodos();}
+function deleteTodo(id){todos=todos.filter(x=>x.id!==id);saveTodos();renderTodos();}
+function setFilter(c){activeFilter=c;renderTodos();}
+
+function renderTodos(){
+  const allCats=['all',...new Set(todos.map(t=>t.cat))];
+  document.getElementById('todoCats').innerHTML=allCats.map(c=>{
+    const clr=TCAT_CLR[c]||'#fff';
+    return `<div class="cat-tag${activeFilter===c?' active':''}" style="color:${clr};background:${activeFilter===c?clr+'22':'transparent'}" onclick="setFilter('${c}')">${c==='all'?'✅ All':c}</div>`;
+  }).join('');
+  const filtered=activeFilter==='all'?todos:todos.filter(t=>t.cat===activeFilter);
+  const el=document.getElementById('todoList');
+  if(!filtered.length){el.innerHTML=`<div style="text-align:center;color:var(--muted);padding:1.5rem;font-size:0.85rem;">No to-dos yet — add something above! 🎯</div>`;return;}
+  el.innerHTML=filtered.map(t=>`
+    <div class="todo-item${t.done?' done':''}">
+      <div class="todo-check" onclick="toggleTodo(${t.id})">
+        <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+          <path d="M1 4L3.5 6.5L9 1" stroke="#1a3a6b" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="todo-text">${t.text}</div>
+      <div class="cat-tag" style="color:${TCAT_CLR[t.cat]||'#fff'};font-size:0.65rem">${t.cat}</div>
+      <div class="todo-date">${t.date}</div>
+      <button class="todo-del" onclick="deleteTodo(${t.id})">×</button>
+    </div>
+  `).join('');
+}
+
+// ——— INIT ———
+renderWeek();
+renderTodos();
+renderPins();
+setInterval(renderPins,60000);
+document.addEventListener('change',()=>saveWeek());
+document.addEventListener('input',()=>saveWeek());
+document.getElementById('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')addPin();});
+</script>
+</body>
+</html>
